@@ -146,7 +146,7 @@ A scalable operational platform that brings core pharmacy functions into a unifi
 
 ---
 
-## 4. Portable Customer AI Agents
+## 4. Customer AI Orchestration Platform
 
 **Type:** Portable bilingual multi-agent customer-assistant platform
 
