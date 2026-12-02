@@ -1,6 +1,6 @@
 # Selected Product Case Studies
 
-Three concise, documentation-only case studies showing how I turn ideas into commercially useful digital products—from business definition and brand direction to product delivery and operational readiness.
+Four concise, documentation-only case studies showing how I turn ideas into commercially useful digital products—from business definition and brand direction to product delivery, AI architecture, and operational readiness.
 
 > **Confidentiality note:** These are high-level portfolio summaries. Source code, databases, credentials, architecture details, proprietary workflows, client information, and commercial assets are intentionally excluded.
 
@@ -143,6 +143,66 @@ flowchart TD
 A scalable operational platform that brings core pharmacy functions into a unified management environment while supporting different business sizes and organizational needs.
 
 **Selected capabilities:** ERP analysis · Multi-location operations · Product leadership · Laravel · MySQL · Reporting · Quality assurance
+
+---
+
+## 4. Portable Customer AI Agents
+
+**Type:** Portable bilingual multi-agent customer-assistant platform
+
+**My role:** Product Owner, AI Systems Architect, Security Reviewer, and Hands-On Builder
+
+**Source policy:** Private proprietary repository; non-confidential architecture summary only
+
+### Business Challenge
+
+Most website chatbots either provide generic answers with little commercial value or gain capabilities without sufficient permission, privacy, cost, and operational controls. The goal was to create a customer-facing assistant that can answer grounded questions, guide discovery, and complete approved conversion actions while remaining safe to reuse across different businesses.
+
+### What I Led
+
+- Product definition for an Arabic/English customer journey focused on clarity and conversion
+- Ports-and-adapters architecture separating the portable core from Laravel and APP-ADD business wiring
+- RAG ingestion, hybrid retrieval, tenant visibility, provenance, evidence framing, and grounding verification
+- Bounded researcher, executor, reviewer, and coordinator workflows for complex requests
+- Risk-classified tools, MCP boundaries, signed customer confirmations, idempotency, and replay protection
+- Separate working context, structured summarization, consented durable memory, and encrypted customer transcripts
+- Prompt-injection, Unicode-evasion, secret-redaction, cross-customer isolation, and concurrency defenses
+- Tracing, cost governance, evaluations, shadow comparison, rollout gates, recovery, and rollback architecture
+- Portable packaging, qualification suites, CI, security policy, and implementation handbook
+
+### Architecture View
+
+```mermaid
+flowchart TD
+    A[Customer Chat] --> B[Validated HTTP / SSE Boundary]
+    B --> C[Bounded Assistant Orchestrator]
+    C --> D[RAG and Grounding]
+    C --> E[Researcher / Executor / Reviewer]
+    C --> F[Tool Policy and Confirmation]
+    C --> G[Context / Memory / Encrypted History]
+    D --> H[Response Verification]
+    E --> H
+    F --> H
+    G --> H
+    H --> A
+    C --> I[Replaceable Model / Vector / MCP / Telemetry Adapters]
+```
+
+### Senior Engineering Decisions
+
+- **Portability:** framework-neutral contracts and application services; Laravel remains an optional host adapter.
+- **Least privilege:** public customers receive only narrow, allowlisted business capabilities.
+- **Fail-closed operation:** missing credentials, approvals, encryption, schemas, or security dependencies never broaden access.
+- **Bounded autonomy:** every run has explicit time, step, token, tool, parallelism, and cost ceilings.
+- **Action integrity:** consequential writes require prepared data, explicit confirmation, signed short-lived authorization, and idempotent execution.
+- **Privacy separation:** transcripts, short model context, consented memory, and authoritative business records have different purposes and deletion rules.
+- **Operational readiness:** deterministic tests, adversarial evaluations, shadow validation, kill switches, alerts, and rollback are part of the system—not afterthoughts.
+
+### Value Created
+
+A reusable AI-assistant foundation that can be adapted to another business by replacing its profile, knowledge sources, providers, and narrow tools instead of rebuilding instruction, security, memory, orchestration, and operations from zero.
+
+**Selected capabilities:** AI product architecture · RAG · Multi-agent orchestration · MCP · Tool permissions · Human approval · Privacy engineering · Adversarial testing · Laravel · PHP
 
 ---
 
